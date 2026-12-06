@@ -1,12 +1,9 @@
+-- Grounded in cyberdyne-containment-kernel (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def cyberdyne_containment_kernelUnitCostWei : Nat := 100000
+def cyberdyne_containment_kernelMaxCap : Nat := 10000
+def cyberdyne_containment_kernelDecimals : Nat := 18
+inductive CyberdyneContainmentKernelErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
